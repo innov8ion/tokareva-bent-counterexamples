@@ -11,11 +11,15 @@ Boolean functions on `𝔽₂ⁿ` are maps `(Fin n → ZMod 2) → ZMod 2`. The 
 `𝔽₂` of total degree at most `d`.
 
 Tokareva conjectured that, for even `n`, every Boolean function on `𝔽₂ⁿ` of algebraic degree at
-most `n/2` is a sum of two bent functions.
+most `n/2` is a sum of two bent functions. She also conjectured that every balanced Boolean
+function of degree at most `n/2 - 1` with a nonzero period is a derivative `g(x) + g(x + a)` of a
+bent function `g`.
 
 *References:*
 - N. Tokareva, *On the number of bent functions from iterative constructions: lower bounds and
   hypotheses*, Adv. Math. Commun. 5 (2011), 609–621.
+- N. N. Tokareva, *On the set of derivatives of a Boolean bent function*, Prikl. Diskr. Mat.
+  Prilozh. 9 (2016), 35 (in Russian), doi:10.17223/2226308X/9/14.
 - Y. Feng, H. Jiang, G. Li, T. Li, L. Tang, *A counterexample to Tokareva's conjecture on sums of
   two bent functions*, [arXiv:2610.32239](https://arxiv.org/abs/2610.32239) (2026).
 -/
@@ -52,6 +56,24 @@ def IsBentSum {n : ℕ} (f : BoolFun n) : Prop :=
 most `n/2` is a sum of two bent functions. -/
 def TokarevaConjecture : Prop :=
   ∀ n : ℕ, Even n → ∀ f : BoolFun n, HasDegreeLE f (n / 2) → IsBentSum f
+
+/-- `f` is balanced: it takes the value `1` on exactly half of `𝔽₂ⁿ`. -/
+def IsBalanced {n : ℕ} (f : BoolFun n) : Prop :=
+  2 * (Finset.univ.filter fun x => f x = 1).card = 2 ^ n
+
+/-- `a` is a period of `f`: `f(x + a) = f(x)` for every `x`. -/
+def IsPeriod {n : ℕ} (f : BoolFun n) (a : Fin n → ZMod 2) : Prop := ∀ x, f (x + a) = f x
+
+/-- `f` is a derivative `D_a g(x) = g(x) + g(x + a)` of a bent function `g`, in some direction
+`a`. -/
+def IsBentDerivative {n : ℕ} (f : BoolFun n) : Prop :=
+  ∃ g : BoolFun n, IsBent g ∧ ∃ a : Fin n → ZMod 2, ∀ x, f x = g x + g (x + a)
+
+/-- **Tokareva's derivative conjecture.** For even `n`, every balanced Boolean function on `𝔽₂ⁿ`
+of algebraic degree at most `n/2 - 1` with a nonzero period is a derivative of a bent function. -/
+def TokarevaDerivativeConjecture : Prop :=
+  ∀ n : ℕ, Even n → ∀ f : BoolFun n, IsBalanced f → HasDegreeLE f (n / 2 - 1) →
+    (∃ a, a ≠ 0 ∧ IsPeriod f a) → IsBentDerivative f
 
 /-- The counterexample of Feng, Jiang, Li, Li and Tang: `x₁x₂(x₃x₄ + x₅x₆ + x₇x₈)` on `𝔽₂⁸`, with
 the variables indexed from `0`. -/
