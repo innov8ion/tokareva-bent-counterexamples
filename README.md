@@ -63,6 +63,10 @@ lake build                       # builds in under a minute once Mathlib is cach
 
 Comparator checks that the three theorems in `Solution` prove exactly the statements in `Challenge.lean`, using only `propext`, `Classical.choice` and `Quot.sound`, and replays the proof in Lean's kernel and in the independent NanoDa and con-ron kernels. The sources contain no `sorry` and no `native_decide`.
 
+## How to cite
+
+Goldstick, D. I. (2026). *Lean 4 Formalization of Counterexamples to Tokareva's Conjectures on Bent Functions*. Zenodo. https://doi.org/10.5281/zenodo.24615636 (all versions; v1.0.0 is https://doi.org/10.5281/zenodo.24615637). See also [`CITATION.cff`](CITATION.cff).
+
 ## Credits and AI use
 
 - **Mathematics:** Yansong Feng, Hao Jiang, Guancheng Li, Tianyi Li and Lili Tang (arXiv:2610.32239), building on Shaporenko (2023) and Kolomeec and Pavlov (2009). The conjectures are Natalia Tokareva's.
