@@ -2,6 +2,8 @@
 
 A machine-checked Lean 4 proof that both of Tokareva's conjectures on bent functions are false, following Feng, Jiang, Li, Li and Tang, [*A counterexample to Tokareva's conjecture on sums of two bent functions*](https://arxiv.org/abs/2610.32239) (arXiv:2610.32239, 2026).
 
+**Registered on Palomar** as [PALOMAR-2026-11-28-000015](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000015) (release v1.0.0, commit `105292f`), after `lake comparator` with Lean's kernel, NanoDa and con-ron and Palomar's automated review of the statements. The statements are proposed for formal-conjectures in [google-deepmind/formal-conjectures#8517](https://github.com/google-deepmind/formal-conjectures/pull/8517).
+
 A Boolean function f on 𝔽₂ⁿ (n even) is *bent* when every Walsh coefficient W_f(ω) = ∑ₓ (−1)^(f(x) + ⟨x, ω⟩) has absolute value 2^(n/2).
 
 > **Bent-sum conjecture** (Tokareva 2011). Every Boolean function on 𝔽₂ⁿ of algebraic degree at most n/2 is a sum of two bent functions.
