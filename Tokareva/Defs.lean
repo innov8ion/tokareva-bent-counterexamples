@@ -1,0 +1,62 @@
+module
+
+public import Mathlib
+
+/-!
+# Bent functions and Tokareva's conjecture
+
+Boolean functions on `𝔽₂ⁿ` are maps `(Fin n → ZMod 2) → ZMod 2`. The Walsh–Hadamard transform of
+`f` is `W_f(ω) = ∑ₓ (-1)^(f(x) + ⟨x, ω⟩)`, and `f` is *bent* when `|W_f(ω)| = 2^(n/2)` for every
+`ω`. The algebraic degree of `f` is at most `d` when `f` is the evaluation of a polynomial over
+`𝔽₂` of total degree at most `d`.
+
+Tokareva conjectured that, for even `n`, every Boolean function on `𝔽₂ⁿ` of algebraic degree at
+most `n/2` is a sum of two bent functions.
+
+*References:*
+- N. Tokareva, *On the number of bent functions from iterative constructions: lower bounds and
+  hypotheses*, Adv. Math. Commun. 5 (2011), 609–621.
+- Y. Feng, H. Jiang, G. Li, T. Li, L. Tang, *A counterexample to Tokareva's conjecture on sums of
+  two bent functions*, [arXiv:2610.32239](https://arxiv.org/abs/2610.32239) (2026).
+-/
+
+@[expose] public section
+
+namespace Tokareva
+
+/-- Boolean functions on `𝔽₂ⁿ`. -/
+abbrev BoolFun (n : ℕ) := (Fin n → ZMod 2) → ZMod 2
+
+/-- The sign `(-1)^a` of `a ∈ 𝔽₂`, as an integer. -/
+def sgn (a : ZMod 2) : ℤ := if a = 0 then 1 else -1
+
+/-- The standard inner product `⟨x, ω⟩ = ∑ᵢ xᵢ ωᵢ` on `𝔽₂ⁿ`. -/
+def dot {n : ℕ} (x ω : Fin n → ZMod 2) : ZMod 2 := ∑ i, x i * ω i
+
+/-- The Walsh–Hadamard transform `W_f(ω) = ∑ₓ (-1)^(f(x) + ⟨x, ω⟩)`. -/
+def walsh {n : ℕ} (f : BoolFun n) (ω : Fin n → ZMod 2) : ℤ := ∑ x, sgn (f x + dot x ω)
+
+/-- `f` is bent: every Walsh coefficient has absolute value `2^(n/2)`. -/
+def IsBent {n : ℕ} (f : BoolFun n) : Prop := ∀ ω, |walsh f ω| = 2 ^ (n / 2)
+
+/-- `f` has algebraic degree at most `d`: it is the evaluation of a polynomial over `𝔽₂` in the
+variables `x₀, …, xₙ₋₁` of total degree at most `d`. -/
+def HasDegreeLE {n : ℕ} (f : BoolFun n) (d : ℕ) : Prop :=
+  ∃ p : MvPolynomial (Fin n) (ZMod 2), p.totalDegree ≤ d ∧ ∀ x, MvPolynomial.eval x p = f x
+
+/-- `f` is the sum of two bent functions. -/
+def IsBentSum {n : ℕ} (f : BoolFun n) : Prop :=
+  ∃ g h : BoolFun n, IsBent g ∧ IsBent h ∧ f = g + h
+
+/-- **Tokareva's conjecture.** For even `n`, every Boolean function on `𝔽₂ⁿ` of algebraic degree at
+most `n/2` is a sum of two bent functions. -/
+def TokarevaConjecture : Prop :=
+  ∀ n : ℕ, Even n → ∀ f : BoolFun n, HasDegreeLE f (n / 2) → IsBentSum f
+
+/-- The counterexample of Feng, Jiang, Li, Li and Tang: `x₁x₂(x₃x₄ + x₅x₆ + x₇x₈)` on `𝔽₂⁸`, with
+the variables indexed from `0`. -/
+def f8 : BoolFun 8 := fun x => x 0 * x 1 * (x 2 * x 3 + x 4 * x 5 + x 6 * x 7)
+
+end Tokareva
+
+end
