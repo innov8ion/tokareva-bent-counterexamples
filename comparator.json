@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Tokareva.not_tokarevaConjecture",
+    "Tokareva.exists_not_isBentSum",
+    "Tokareva.not_tokarevaDerivativeConjecture"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -5,7 +5,7 @@ public import Tokareva.Eight
 /-!
 # A counterexample to Tokareva's derivative conjecture on `𝔽₂¹⁰`
 
-Lemma 4.4 (one direction, due to Shaporenko) and Theorem 4.5 with `n = 10` of Feng, Jiang, Li, Li
+Lemma 4.6 (one direction, due to Shaporenko) and Theorem 4.7 with `n = 10` of Feng, Jiang, Li, Li
 and Tang (arXiv:2610.32239). The function `h₁₀(x) = x₂ + f₈(x₃, …, x₁₀)` is balanced, has
 algebraic degree at most `4 = 10/2 - 1` and the nonzero period `e₁`, but it is not a derivative of a
 bent function.
@@ -190,7 +190,7 @@ theorem f8_period_eq_zero (b : Fin 8 → ZMod 2) (hb : IsPeriod f8 b) : b = 0 :=
     exact (f8_embed (z + c)).symm.trans (h1.trans (f8_embed z))
   rw [hc, cons_zero_zero, cons_zero_zero]
 
-/-- **Theorem 4.5 for `n = 10`.** `h₁₀` is not a derivative of a bent function. -/
+/-- **Theorem 4.7 for `n = 10`.** `h₁₀` is not a derivative of a bent function. -/
 theorem h10_not_isBentDerivative : ¬ IsBentDerivative h10 := by
   rintro ⟨g, hg, a, hD⟩
   -- `a` is a period of `h₁₀`.

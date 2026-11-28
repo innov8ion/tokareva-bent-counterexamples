@@ -5,7 +5,7 @@ public import Tokareva.Eight
 /-!
 # Counterexamples in every even dimension `n ≥ 8`
 
-Theorem 3.2 and Corollary 3.3 of Feng, Jiang, Li, Li and Tang (arXiv:2610.32239), and their
+Theorem 3.2 and Corollary 3.4 of Feng, Jiang, Li, Li and Tang (arXiv:2610.32239), and their
 Theorem 4.2.
 
 *Divisibility.* Let `n = k + r` be even with `2k < n`, and let `s` be a Boolean function on `𝔽₂ʳ`.
@@ -51,7 +51,7 @@ theorem walsh_cases_of_isBent {n : ℕ} (b : BoolFun n) (hb : IsBent b) (ω : Fi
     walsh b ω = 2 ^ (n / 2) ∨ walsh b ω = -2 ^ (n / 2) :=
   (abs_eq (by positivity)).1 (hb ω)
 
-/-- **Theorem 3.2 (cylinder form, Corollary 3.3).** If `x₁ ⋯ x_k · s` is a sum of two bent
+/-- **Theorem 3.2 (cylinder form, Corollary 3.4).** If `x₁ ⋯ x_k · s` is a sum of two bent
 functions on `𝔽₂^(k+r)`, with `k + r` even and `2k < k + r`, then `2^(k+1)` divides `wt(s)`. -/
 theorem dvd_wt_of_isBentSum {k r : ℕ} (hn : Even (k + r)) (hk : 2 * k < k + r) (s : BoolFun r)
     (hs : IsBentSum (cyl k s)) : (2 : ℤ) ^ (k + 1) ∣ wt s := by

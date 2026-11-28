@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples to Tokareva's conjectures on bent functions"
+  description: >-
+    A Lean 4 proof that both of Tokareva's conjectures on bent functions are false, following Feng,
+    Jiang, Li, Li and Tang (arXiv:2610.32239). The bent-sum conjecture says that, for even n, every
+    Boolean function on 𝔽₂ⁿ of algebraic degree at most n/2 is a sum of two bent functions; the
+    function x₁x₂(x₃x₄ + x₅x₆ + x₇x₈) on 𝔽₂⁸ is a counterexample, and the paper's family gives one
+    in every even dimension n ≥ 8. The derivative conjecture says that every balanced function of
+    degree at most n/2 − 1 with a nonzero period is a derivative g(x) + g(x + a) of a bent function;
+    x₂ + f₈(x₃, …, x₁₀) on 𝔽₂¹⁰ is a counterexample. The proof formalizes the paper's divisibility
+    theorem (if x₁⋯x_k · s is a sum of two bent functions with 2k < n, then 2^(k+1) divides the
+    weight of s), via Fourier inversion and Parseval on 𝔽₂ᵐ, and one direction of Shaporenko's
+    lemma. A separate module proves that x₁x₂ + x₃x₄ + x₅x₆ + x₇x₈ is bent, so the definitions are
+    not vacuous.
+  authors:
+    - "David I. Goldstick"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "David I. Goldstick"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["06E30", "94D10", "94A60"]
+
+sources:
+  - title: "A counterexample to Tokareva's conjecture on sums of two bent functions"
+    authors:
+      - "Yansong Feng"
+      - "Hao Jiang"
+      - "Guancheng Li"
+      - "Tianyi Li"
+      - "Lili Tang"
+    id: "arXiv:2610.32239"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2610.32239"
+    relationship: "formalizes"
+    note: >-
+      Lemma 3.1, Theorem 3.2 (in the cylinder form of Corollary 3.4), Lemma 4.1 for q₃, Theorem 4.2
+      for every even n ≥ 8, and Theorem 4.7 for n = 10. Theorem 4.7 for even n ≥ 12 is not
+      formalized here. The paper reports that its counterexamples and proofs were found with LLM
+      agents and that the authors checked every statement; it mentions a Lean verification that is
+      not public as of this release.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Derivatives of bent functions in connection with the bent sum decomposition problem"
+    authors:
+      - "Alexander Shaporenko"
+    id: "doi:10.1007/s10623-022-01167-4"
+    type: "article"
+    location: "Designs, Codes and Cryptography 91(5) (2023), 1607–1625"
+    relationship: "background"
+    note: >-
+      The connection between derivatives of bent functions and bent sums. Only the direction used
+      by Theorem 4.7 is formalized, as Lemma 4.6 is stated and proved in arXiv:2610.32239.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On the number of bent functions from iterative constructions: lower bounds and hypotheses"
+    authors:
+      - "Natalia Tokareva"
+    id: "doi:10.3934/amc.2011.5.609"
+    type: "article"
+    location: "Advances in Mathematics of Communications 5(4) (2011), 609–621"
+    relationship: "background"
+    note: "The bent-sum conjecture."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On the set of derivatives of a Boolean bent function"
+    authors:
+      - "Natalia N. Tokareva"
+    id: "doi:10.17223/2226308X/9/14"
+    type: "article"
+    location: "Prikladnaya Diskretnaya Matematika. Prilozhenie 9 (2016), 35 (in Russian)"
+    relationship: "background"
+    note: "The derivative conjecture."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Existence of balanced functions that are not derivative of bent functions"
+    authors:
+      - "Vladimir N. Potapov"
+    id: "doi:10.1109/Redundancy59964.2023.10330175"
+    type: "conference paper"
+    location: "REDUNDANCY 2023, IEEE, 51–53"
+    relationship: "background"
+    note: "Disproved the derivative conjecture for large n by counting, without an explicit example."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A family of symmetric counterexamples to the bent sum decomposition conjecture"
+    authors:
+      - "Máté Róbert Kepes"
+      - "Anita Kercsó-Molnár"
+      - "András Viczián"
+    id: "arXiv:2611.06744"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2611.06744"
+    relationship: "background"
+    note: "An independent family of counterexamples to the bent-sum conjecture; not formalized here."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/Polarnova/CryptBoolean"
+    relationship: "independent"
+    note: >-
+      A Lean library of cryptographic Boolean functions (Walsh transforms, bent functions, algebraic
+      degree). This formalization does not depend on it; its definitions are self-contained over
+      Mathlib.
+
+status:
+  scope: >-
+    Proves that Tokareva's bent-sum conjecture is false, that it fails in every even dimension
+    n ≥ 8, and that Tokareva's derivative conjecture is false (with an explicit counterexample on
+    𝔽₂¹⁰), for the definitions in Tokareva/Defs.lean, which Challenge.lean restates. The degree
+    statements are upper bounds, which is what the counterexamples need; the exact degrees stated in
+    the paper are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent read the paper's source, wrote the definitions, statements and proofs, and
+        compiled locally, iterating on errors.
+      cost:
+        wall_time: "about three hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine (Apple M4, 10 cores, 32 GB)"
+      prompting_notes: >-
+        Directed by David I. Goldstick, who chose the target after a search for recent results
+        without a formal proof, and approved each stage.
+  spend_usd: "subscription-based"
+  notes: >-
+    The formalization was produced by an AI coding agent under the direction of David I.
+    Goldstick, who is responsible for it.
+
+fidelity:
+  divergences: >-
+    Variables are indexed from 0, so the paper's x₁x₂(x₃x₄ + x₅x₆ + x₇x₈) is
+    x 0 * x 1 * (x 2 * x 3 + x 4 * x 5 + x 6 * x 7). Algebraic degree at most d is defined as being
+    the evaluation of a polynomial over 𝔽₂ of total degree at most d, which is equivalent to the
+    degree of the algebraic normal form. The derivative direction a may be any vector, including
+    0, which makes the negation slightly stronger than the paper's.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No independent human review yet. The definitions were checked against arXiv:2610.32239, and a
+    non-vacuity module proves that bent functions exist.
+
+alignment:
+  namespace: "Tokareva"
+  statements:
+    - source: "arXiv:2610.32239, Conjecture 1.1 is false (Theorem 4.2 with n = 8)"
+      lean: "Tokareva.not_tokarevaConjecture"
+      module: "Tokareva.Eight"
+      status: "proved"
+      note: "x₁x₂(x₃x₄ + x₅x₆ + x₇x₈) on 𝔽₂⁸."
+    - source: "arXiv:2610.32239, Theorem 4.2"
+      lean: "Tokareva.exists_not_isBentSum"
+      module: "Tokareva.Family"
+      status: "proved"
+      note: "Every even n ≥ 8, via Theorem 3.2 in cylinder form."
+    - source: "arXiv:2610.32239, Conjecture 4.5 is false (Theorem 4.7 with n = 10)"
+      lean: "Tokareva.not_tokarevaDerivativeConjecture"
+      module: "Tokareva.Derivative"
+      status: "proved"
+      note: "x₂ + f₈(x₃, …, x₁₀) on 𝔽₂¹⁰."
+
+acknowledgements: >-
+  Feng, Jiang, Li, Li and Tang for the counterexamples and their proofs; Natalia Tokareva for the
+  conjectures; the Mathlib community; Palomar's template and Comparator for the packaging.

@@ -1,0 +1,59 @@
+{
+  "upload_type": "software",
+  "title": "Lean 4 Formalization of Counterexamples to Tokareva's Conjectures on Bent Functions",
+  "publication_date": "2026-11-27",
+  "creators": [
+    {
+      "name": "Goldstick, David I.",
+      "orcid": "0009-0000-3722-2887"
+    }
+  ],
+  "description": "<p>A machine-checked Lean 4 proof that both of Tokareva's conjectures on bent functions are false, following Feng, Jiang, Li, Li and Tang (<a href=\"https://arxiv.org/abs/2610.32239\">arXiv:2610.32239</a>).</p>\n<p><strong>Results.</strong> Tokareva's bent-sum conjecture (every Boolean function on F<sub>2</sub><sup>n</sup>, n even, of algebraic degree at most n/2 is a sum of two bent functions) is false: x<sub>1</sub>x<sub>2</sub>(x<sub>3</sub>x<sub>4</sub> + x<sub>5</sub>x<sub>6</sub> + x<sub>7</sub>x<sub>8</sub>) on F<sub>2</sub><sup>8</sup> is a counterexample, and the paper's family gives one in every even dimension n ≥ 8. Tokareva's derivative conjecture is false: x<sub>2</sub> + f<sub>8</sub>(x<sub>3</sub>, …, x<sub>10</sub>) on F<sub>2</sub><sup>10</sup> is balanced, has degree 4 and a nonzero period, but is not a derivative of a bent function.</p>\n<p><strong>What is new.</strong> The mathematics is Feng, Jiang, Li, Li and Tang's, who report that it was found with LLM agents and checked by the authors; Kepes, Kercsó-Molnár and Viczián (arXiv:2611.06744) independently gave other counterexamples. This is an independent formal verification, written from the paper; the paper mentions a Lean verification that is not public as of this release. The derivative counterexamples for n ≥ 12 are not formalized.</p>\n<p><strong>Verification.</strong> Builds with Lean v4.36.0 and Mathlib fc4f59e, with no sorry, no native_decide and only the standard axioms propext, Classical.choice and Quot.sound. A separate module proves that bent functions exist, so the results are not vacuous.</p>\n<p><strong>Credit and AI use.</strong> The mathematical results are Feng, Jiang, Li, Li and Tang's, and the conjectures are Natalia Tokareva's. This formalization was produced with Claude (Anthropic) in Claude Code, using the model Claude Opus 5.5, under the direction of David I. Goldstick, who is responsible for this record.</p>",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "bent functions",
+    "Boolean functions",
+    "Tokareva's conjecture",
+    "Walsh–Hadamard transform",
+    "Mathlib"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2610.32239",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2611.06744",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1007/s10623-022-01167-4",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.3934/amc.2011.5.609",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "requires",
+      "identifier": "https://github.com/leanprover-community/mathlib4",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "Feng, Y., Jiang, H., Li, G., Li, T. and Tang, L. (2026). A counterexample to Tokareva's conjecture on sums of two bent functions. arXiv:2610.32239. https://arxiv.org/abs/2610.32239",
+    "Kepes, M. R., Kercsó-Molnár, A. and Viczián, A. (2026). A family of symmetric counterexamples to the bent sum decomposition conjecture. arXiv:2611.06744. https://arxiv.org/abs/2611.06744",
+    "Tokareva, N. (2011). On the number of bent functions from iterative constructions: lower bounds and hypotheses. Advances in Mathematics of Communications 5(4), 609–621. https://doi.org/10.3934/amc.2011.5.609",
+    "Tokareva, N. N. (2016). On the set of derivatives of a Boolean bent function. Prikladnaya Diskretnaya Matematika. Prilozhenie 9, 35 (in Russian). https://doi.org/10.17223/2226308X/9/14",
+    "Shaporenko, A. (2023). Derivatives of bent functions in connection with the bent sum decomposition problem. Designs, Codes and Cryptography 91(5), 1607–1625. https://doi.org/10.1007/s10623-022-01167-4",
+    "Potapov, V. N. (2023). Existence of balanced functions that are not derivative of bent functions. REDUNDANCY 2023, IEEE, 51–53. https://doi.org/10.1109/Redundancy59964.2023.10330175",
+    "The mathlib Community (2020). The Lean mathematical library. In Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367–381. https://doi.org/10.1145/3372885.3373824"
+  ]
+}

@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Lean 4 Formalization of Counterexamples to Tokareva's Conjectures on Bent Functions"
+type: software
+authors:
+  - family-names: "Goldstick"
+    given-names: "David I."
+    orcid: "https://orcid.org/0009-0000-3722-2887"
+repository-code: "https://github.com/innov8ion/tokareva-bent-counterexamples"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-27"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "bent functions"
+  - "Boolean functions"
+  - "Tokareva's conjecture"
+  - "Walsh–Hadamard transform"
+references:
+  - type: article
+    authors:
+      - family-names: "Feng"
+        given-names: "Yansong"
+      - family-names: "Jiang"
+        given-names: "Hao"
+      - family-names: "Li"
+        given-names: "Guancheng"
+      - family-names: "Li"
+        given-names: "Tianyi"
+      - family-names: "Tang"
+        given-names: "Lili"
+    title: "A counterexample to Tokareva's conjecture on sums of two bent functions"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2610.32239"
+    url: "https://arxiv.org/abs/2610.32239"
+  - type: article
+    authors:
+      - family-names: "Shaporenko"
+        given-names: "Alexander"
+    title: "Derivatives of bent functions in connection with the bent sum decomposition problem"
+    journal: "Designs, Codes and Cryptography"
+    volume: 91
+    issue: 5
+    start: 1607
+    end: 1625
+    year: 2023
+    doi: "10.1007/s10623-022-01167-4"
